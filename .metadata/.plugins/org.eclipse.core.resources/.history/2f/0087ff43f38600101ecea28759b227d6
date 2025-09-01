@@ -1,0 +1,39 @@
+package com.sutherland.demo.service;
+
+import com.sutherland.demo.dto.ProductDto;
+import com.sutherland.demo.service.ProductService;
+import org.springframework.stereotype.Service;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class ProductServiceImpl implements ProductService {
+
+    private List<ProductDto> products = Arrays.asList(
+            new ProductDto(101, "RedTape", "Shoes", 1500),
+            new ProductDto(102, "AllenSolley", "Shirts", 1000),
+            new ProductDto(103, "WoodLand", "Shoes", 2500),
+            new ProductDto(104, "Oxemberg", "Shirts", 900),
+            new ProductDto(105, "Arrow", "Shirts", 1100),
+            new ProductDto(106, "Bata", "Shoes", 899),
+            new ProductDto(107, "Raymond", "Blazers", 3000),
+            new ProductDto(108, "ParkAvenue", "Blazers", 2500),
+            new ProductDto(109, "PeterEngland", "Shirts", 1200),
+            new ProductDto(110, "LondonBridge", "Shirts", 700)
+    );
+
+    @Override
+    public List<ProductDto> getAllProducts() {
+        return products;
+    }
+
+    // Implementing the method to filter products based on type and price
+    @Override
+    public List<ProductDto> getByTypeAndPrice(String type, double price) {
+        return products.stream()
+                .filter(product -> product.getProductType().equalsIgnoreCase(type) && product.getPrice() > price)
+                .collect(Collectors.toList());
+    }
+}

@@ -1,0 +1,26 @@
+package com.sutherland.demo.controller;
+
+import com.sutherland.demo.dto.ProductDto;
+import com.sutherland.demo.service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    @Autowired
+    private ProductService productService;
+
+    @GetMapping("/getAllProducts")
+    public List<ProductDto> getAllProducts() {
+        return productService.getAllProducts();
+    }
+
+    @GetMapping("/getByTypeAndPrice")
+    public List<ProductDto> getByTypeAndPrice(@RequestParam String type, @RequestParam double price) {
+        return productService.getByTypeAndPrice(type, price);
+    }
+}
